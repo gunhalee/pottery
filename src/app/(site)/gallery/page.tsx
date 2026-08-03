@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DeferredGalleryInstagramSection } from "@/components/gallery/deferred-gallery-instagram-section";
-import { DeferredGalleryYoutubeSection } from "@/components/gallery/deferred-gallery-youtube-section";
 import { ArtworkImage } from "@/components/media/artwork-image";
 import { PageBottomCtaSection } from "@/components/site/page-bottom-cta-section";
 import { PageIntro, PageShell } from "@/components/site/primitives";
@@ -33,7 +31,7 @@ export default async function GalleryPage() {
       <PageShell className="listing-page-shell">
         <PageIntro
           subtitle="초록을 담는 형태, 흙의 질감, 작은 생명이 머무는 장면을 따라 완성된 도자 작업을 모았습니다."
-          title="작업물"
+          title="콩새의 작업들"
           variant="compact"
         />
         <div className="gallery-grid gallery-content-grid">
@@ -71,8 +69,6 @@ export default async function GalleryPage() {
             </div>
           )}
         </div>
-        <DeferredGalleryInstagramSection profileUrl={siteConfig.instagramUrl} />
-        <DeferredGalleryYoutubeSection channelUrl={siteConfig.youtubeUrl} />
       </PageShell>
       <PageBottomCtaSection
         className="gallery-cta-section"

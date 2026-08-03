@@ -4,7 +4,7 @@ export const siteConfig = {
   description:
     "차분한 도자 작업과 수업, 작업물 소식을 전하는 공방 웹사이트입니다.",
   email: "consepot@gmail.com",
-  phone: "0507-0177-5929",
+  phone: "010-4679-8109",
   privacyOfficer: "하지영",
   instagramUrl:
     process.env.NEXT_PUBLIC_INSTAGRAM_URL ||
@@ -19,9 +19,10 @@ export const siteConfig = {
   youtubeUrl:
     process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://www.youtube.com/@consepot",
   navigation: [
+    { href: "/", label: "HOME" },
     { href: "/intro", label: "소개" },
-    { href: "/news", label: "소식" },
-    { href: "/gallery", label: "작업물" },
+    { href: "/news", label: "공방의일상" },
+    { href: "/gallery", label: "작업들" },
     { href: "/class", label: "함께하기" },
     { href: "/shop", label: "소장하기" },
   ],

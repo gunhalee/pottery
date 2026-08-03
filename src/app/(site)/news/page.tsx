@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { DeferredGalleryInstagramSection } from "@/components/gallery/deferred-gallery-instagram-section";
+import { DeferredGalleryYoutubeSection } from "@/components/gallery/deferred-gallery-youtube-section";
 import { HomeSubscribeLinksSection } from "@/components/home/home-subscribe-links-section";
-import { PageShell } from "@/components/site/primitives";
+import { PageIntro, PageShell } from "@/components/site/primitives";
 import { siteConfig } from "@/lib/config/site";
 import { getContentListThumbnailImage } from "@/lib/content-manager/content-images";
 import type { ContentEntryListItem } from "@/lib/content-manager/content-model";
 import { getPublishedContentListEntries } from "@/lib/content-manager/content-store";
 import type { NaverBlogPost } from "@/lib/naver-blog/naver-blog-model";
 import { getPublishedNaverBlogPosts } from "@/lib/naver-blog/naver-blog-store";
-import { getPublishedClassSessions } from "@/lib/shop/class-sessions";
 
 type NewsFeedItem = {
   dateLabel: string;
@@ -28,150 +29,128 @@ export const metadata: Metadata = {
     canonical: "/news",
   },
   description:
-    "콩새와 도자기공방의 클래스 일정, 작업물 입고, 방문 안내와 공방 소식을 전합니다.",
+    "콩새와 도자기공방의 작업 기록과 일상, 공방 피드와 영상 스케치를 전합니다.",
   openGraph: {
-    description: "도자기 공방의 클래스 일정, 작업물 소식, 방문 안내.",
-    title: `공방 소식 | ${siteConfig.name}`,
+    description: "도자기 공방의 작업 기록과 일상, 피드와 영상 스케치.",
+    title: `공방의 일상 | ${siteConfig.name}`,
   },
-  title: "경기도 광주 공방 소식과 클래스 일정",
+  title: "경기도 광주 도자기 공방의 일상",
 };
 
 export default async function NewsPage() {
-  const [newsItems, naverBlogItems, classSessions] = await Promise.all([
+  const [newsItems, naverBlogItems] = await Promise.all([
     getPublishedContentListEntries("news"),
     getPublishedNaverBlogPosts({ limit: 12 }),
-    getPublishedClassSessions(),
   ]);
   const feedItems = createNewsFeedItems(newsItems, naverBlogItems);
 
   return (
     <>
       <PageShell className="listing-page-shell listing-page-shell-with-subscribe">
-        <h1 className="sr-only">소식</h1>
-        <div className="news-layout">
-          <div>
-            {feedItems.length > 0 ? (
-              feedItems.map((item) => (
-                <article
-                  className={`news-item${item.thumbnailUrl ? " news-item-with-thumb" : ""}`}
-                  key={item.id}
-                >
-                  <div className="news-date">{item.dateLabel}</div>
-                  <div className="news-body">
-                    {item.thumbnailUrl ? (
-                      item.external ? (
+        <PageIntro title="공방의 일상" variant="compact" />
+        <div className="news-list">
+          {feedItems.length > 0 ? (
+            feedItems.map((item) => (
+              <article
+                className={`news-item${item.thumbnailUrl ? " news-item-with-thumb" : ""}`}
+                key={item.id}
+              >
+                <div className="news-date">{item.dateLabel}</div>
+                <div className="news-body">
+                  {item.thumbnailUrl ? (
+                    item.external ? (
+                      <a
+                        aria-label={`${item.title} 원문 보기`}
+                        className="news-thumb-link"
+                        href={item.href}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <Image
+                          alt=""
+                          className="news-thumb"
+                          height={90}
+                          loading="lazy"
+                          sizes="120px"
+                          src={item.thumbnailUrl}
+                          width={120}
+                        />
+                      </a>
+                    ) : (
+                      <Link
+                        aria-label={item.title}
+                        className="news-thumb-link"
+                        href={item.href}
+                        prefetch={false}
+                      >
+                        <Image
+                          alt=""
+                          className="news-thumb"
+                          height={90}
+                          loading="lazy"
+                          sizes="120px"
+                          src={item.thumbnailUrl}
+                          width={120}
+                        />
+                      </Link>
+                    )
+                  ) : null}
+                  <div className="news-copy">
+                    <h3>
+                      {item.external ? (
                         <a
-                          aria-label={`${item.title} 원문 보기`}
-                          className="news-thumb-link"
                           href={item.href}
                           rel="noopener noreferrer"
                           target="_blank"
                         >
-                          <Image
-                            alt=""
-                            className="news-thumb"
-                            height={90}
-                            loading="lazy"
-                            sizes="120px"
-                            src={item.thumbnailUrl}
-                            width={120}
-                          />
+                          {item.title}
                         </a>
                       ) : (
-                        <Link
-                          aria-label={item.title}
-                          className="news-thumb-link"
-                          href={item.href}
-                          prefetch={false}
-                        >
-                          <Image
-                            alt=""
-                            className="news-thumb"
-                            height={90}
-                            loading="lazy"
-                            sizes="120px"
-                            src={item.thumbnailUrl}
-                            width={120}
-                          />
+                        <Link href={item.href} prefetch={false}>
+                          {item.title}
                         </Link>
-                      )
-                    ) : null}
-                    <div className="news-copy">
-                      <h3>
-                        {item.external ? (
-                          <a
-                            href={item.href}
-                            rel="noopener noreferrer"
-                            target="_blank"
-                          >
-                            {item.title}
-                          </a>
-                        ) : (
-                          <Link href={item.href} prefetch={false}>
-                            {item.title}
-                          </Link>
-                        )}
-                      </h3>
-                      {item.summary ? (
-                        item.external ? (
-                          <a
-                            className="news-preview-link"
-                            href={item.href}
-                            rel="noopener noreferrer"
-                            target="_blank"
-                          >
-                            <span className="news-preview">{item.summary}</span>
-                          </a>
-                        ) : (
-                          <p className="news-preview">{item.summary}</p>
-                        )
-                      ) : null}
-                      {item.external && item.linkLabel ? (
+                      )}
+                    </h3>
+                    {item.summary ? (
+                      item.external ? (
                         <a
-                          className="news-original-link"
+                          className="news-preview-link"
                           href={item.href}
                           rel="noopener noreferrer"
                           target="_blank"
                         >
-                          {item.linkLabel}
+                          <span className="news-preview">{item.summary}</span>
                         </a>
-                      ) : null}
-                    </div>
+                      ) : (
+                        <p className="news-preview">{item.summary}</p>
+                      )
+                    ) : null}
+                    {item.external && item.linkLabel ? (
+                      <a
+                        className="news-original-link"
+                        href={item.href}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {item.linkLabel}
+                      </a>
+                    ) : null}
                   </div>
-                </article>
-              ))
-            ) : (
-              <article className="news-item">
-                <div className="news-date">Soon</div>
-                <div>
-                  <h3>준비 중입니다</h3>
-                  <p className="news-preview">공개된 소식이 아직 없습니다.</p>
                 </div>
               </article>
-            )}
-          </div>
-          <aside>
-            <div className="aside-title">일정</div>
-            {classSessions.length > 0 ? (
-              classSessions.map((item) => (
-                <div className="schedule" key={item.id}>
-                  <div className="schedule-date">
-                    {item.dateLabel ?? formatDateLabel(item.sessionDate ?? "")}
-                  </div>
-                  <div className="schedule-title">{item.title}</div>
-                  {item.description ? (
-                    <div className="schedule-place">{item.description}</div>
-                  ) : null}
-                </div>
-              ))
-            ) : (
-              <div className="schedule">
-                <div className="schedule-date">Soon</div>
-                <div className="schedule-title">공개된 일정이 없습니다.</div>
+            ))
+          ) : (
+            <article className="news-item">
+              <div className="news-date">Soon</div>
+              <div>
+                <h3>준비 중입니다</h3>
+                <p className="news-preview">공개된 소식이 아직 없습니다.</p>
               </div>
-            )}
-          </aside>
+            </article>
+          )}
         </div>
+        <DeferredGalleryInstagramSection profileUrl={siteConfig.instagramUrl} />
+        <DeferredGalleryYoutubeSection channelUrl={siteConfig.youtubeUrl} />
       </PageShell>
       <HomeSubscribeLinksSection className="page-subscribe-section" />
     </>

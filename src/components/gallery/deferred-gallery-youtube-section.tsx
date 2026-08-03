@@ -30,7 +30,7 @@ export function DeferredGalleryYoutubeSection({
       ref={ref}
     >
       <div className="gallery-youtube-head">
-        <h2 id="gallery-youtube-title">공방 영상</h2>
+        <h2 id="gallery-youtube-title">공방 스케치</h2>
         <div className="gallery-feed-actions">
           <a href={channelUrl} rel="noopener noreferrer" target="_blank">
             @consepot

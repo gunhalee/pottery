@@ -226,6 +226,7 @@ a {
 }
 
 .nav-link {
+  position: relative;
   font-family: var(--font-sans);
   font-size: var(--type-navigation);
   font-weight: 500;
@@ -247,6 +248,16 @@ a {
 .nav-link-active {
   color: #000;
   opacity: 1;
+}
+
+.nav-link-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -25px;
+  left: 0;
+  height: 2px;
+  background: currentColor;
+  content: "";
 }
 
 .site-main {
@@ -1738,6 +1749,10 @@ a {
 
   .nav-links {
     gap: 18px;
+  }
+
+  .nav-link-active::after {
+    bottom: -21px;
   }
 
   .nav-link {
