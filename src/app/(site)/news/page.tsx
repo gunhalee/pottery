@@ -46,7 +46,7 @@ export default async function NewsPage() {
 
   return (
     <>
-      <PageShell className="listing-page-shell listing-page-shell-with-subscribe">
+      <PageShell className="listing-page-shell listing-page-shell-with-subscribe news-page-shell">
         <PageIntro title="공방의 일상" variant="compact" />
         <div className="news-list">
           {feedItems.length > 0 ? (

@@ -92,6 +92,10 @@
   color: var(--tx);
 }
 
+.news-page-shell .page-intro-compact .page-title {
+  font-size: var(--type-panel-heading);
+}
+
 .news-inline-cta {
   display: flex;
   justify-content: flex-end;
