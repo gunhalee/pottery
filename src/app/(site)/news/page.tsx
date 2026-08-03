@@ -244,5 +244,5 @@ function formatDateLabel(value: string) {
   const month = parts.find((part) => part.type === "month")?.value ?? "";
   const day = parts.find((part) => part.type === "day")?.value ?? "";
 
-  return `${year}. ${month}. ${day}.`;
+  return `${year}.${month}.${day}`;
 }
