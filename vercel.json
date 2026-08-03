@@ -15,6 +15,10 @@
     {
       "path": "/api/cron/naver-blog-sync",
       "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/instagram-sync",
+      "schedule": "30 0 * * *"
     }
   ]
 }

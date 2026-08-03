@@ -111,7 +111,7 @@ export const classItems = [
     details: [
       { label: "구성", value: "흙과 친해지기" },
       { label: "시간", value: "3시간" },
-      { label: "비용", value: "60,000원 · 100,000원" },
+      { label: "비용", value: "75,000원 · 100,000원" },
       { label: "예시", value: "기초적인 작업의 결과물" },
     ],
     eyebrow: "원데이",

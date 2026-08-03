@@ -13,7 +13,7 @@ type ProductActionHref = {
 
 type ProductBadgeSource = Pick<
   ProductListItem,
-  "commerce" | "isLimited" | "kind" | "madeToOrder" | "plantOption"
+  "commerce" | "isLimited" | "madeToOrder" | "plantOption"
 >;
 type ProductPriceSource = Pick<ProductListItem, "commerce">;
 
@@ -53,10 +53,6 @@ export function getProductBadges(product: ProductBadgeSource) {
 
   if (product.isLimited) {
     badges.push("limited");
-  }
-
-  if (product.kind === "one_of_a_kind") {
-    badges.push("one_of_a_kind");
   }
 
   if (product.madeToOrder.available) {

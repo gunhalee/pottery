@@ -4,6 +4,7 @@ import { getSupabaseAdminClient } from "@/lib/supabase/server";
 
 export type CronJobName =
   | "daily_maintenance"
+  | "instagram_sync"
   | "naver_blog_sync"
   | "order_notifications"
   | "portone_payment_reconcile"
