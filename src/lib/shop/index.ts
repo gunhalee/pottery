@@ -166,7 +166,8 @@ export function getProductPurchaseHref(product: ConsepotProduct) {
 
 export function getKakaoProductHref(product: ConsepotProduct) {
   const baseHref =
-    process.env.NEXT_PUBLIC_KAKAO_CHANNEL_URL || "https://pf.kakao.com/";
+    process.env.NEXT_PUBLIC_KAKAO_CHANNEL_URL ||
+    "https://pf.kakao.com/_xlTxjxan";
   const href = new URL(baseHref);
   const source =
     product.commerce.availabilityStatus === "upcoming"

@@ -10,7 +10,8 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_INSTAGRAM_URL ||
     "https://www.instagram.com/pottery_conse/",
   kakaoChannelUrl:
-    process.env.NEXT_PUBLIC_KAKAO_CHANNEL_URL || "https://pf.kakao.com/",
+    process.env.NEXT_PUBLIC_KAKAO_CHANNEL_URL ||
+    "https://pf.kakao.com/_xlTxjxan",
   naverReservationUrl:
     process.env.NEXT_PUBLIC_NAVER_RESERVATION_URL ||
     "https://booking.naver.com/booking/6/bizes/1654694",

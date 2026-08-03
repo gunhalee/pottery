@@ -117,7 +117,7 @@ export function getSameAsUrls() {
     siteConfig.naverBlogUrl,
     siteConfig.youtubeUrl,
     siteConfig.kakaoChannelUrl,
-  ].filter((href) => href && href !== "https://pf.kakao.com/");
+  ];
 }
 
 export function getBusinessTelephone() {
