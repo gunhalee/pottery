@@ -12,7 +12,6 @@ import type {
 import {
   calculateOrderAmounts,
   ORDER_FREE_SHIPPING_THRESHOLD_KRW,
-  ORDER_SHIPPING_FEE_KRW,
 } from "@/lib/orders/pricing";
 import { addCartItem } from "@/lib/shop/cart-storage";
 import {
@@ -112,6 +111,8 @@ export function ProductPurchasePanel({
     madeToOrder,
     shippingMethod,
   });
+  const showQuantity = effectiveMaxQuantity > 1;
+  const showTotal = showQuantity || Boolean(plantOption?.enabled);
   const standardCheckoutLabel = madeToOrder?.enabled
     ? "추가 제작 주문"
     : "구매";
@@ -122,7 +123,12 @@ export function ProductPurchasePanel({
         ORDER_FREE_SHIPPING_THRESHOLD_KRW,
         currency,
       ),
-      shipping: formatCurrency(ORDER_SHIPPING_FEE_KRW, currency),
+      shippingFee:
+        shippingMethod === "pickup"
+          ? "없음"
+          : includedShippingFee > 0
+            ? formatCurrency(includedShippingFee, currency)
+            : "무료",
       total:
         orderTotal === null
           ? "가격 입력 예정"
@@ -385,42 +391,32 @@ export function ProductPurchasePanel({
             />
           </dd>
         </div>
-        <div className="product-commerce-row">
-          <dt>배송</dt>
-          <dd className="product-shipping-copy">
-            {shippingMethod === "pickup" ? (
-              <>
-                <span>방문수령 · 별도 배송비 없음</span>
-                <strong>
-                  방문수령은 결제 후 15일 이내 수령을 원칙으로 합니다.
-                </strong>
-              </>
-            ) : (
-              <>
-                <span>
-                  택배 · 배송비 {formatted.shipping}
-                </span>
-                <span>
-                  {formatted.freeShippingThreshold} 이상 무료배송
-                </span>
-                <strong>{shippingPeriodNotice}</strong>
-                <span>
-                  {containsLivePlant
-                    ? "식물 포함 상품은 제주·도서산간 배송이 제한됩니다."
-                    : "도서산간 배송비는 주문 전 별도 안내드립니다."}
-                </span>
-                <Link
-                  className="product-shipping-policy-link"
-                  href="/shipping-returns"
-                  prefetch={false}
-                >
-                  배송·교환·환불 안내 보기
-                </Link>
-              </>
-            )}
-          </dd>
+        <div className="product-commerce-row product-shipping-fee-row">
+          <dt>배송비</dt>
+          <dd>{formatted.shippingFee}</dd>
         </div>
       </dl>
+
+      <div className="product-shipping-notes">
+        <span>{shippingPeriodNotice}</span>
+        {shippingMethod === "parcel" ? (
+          <>
+            <span>{formatted.freeShippingThreshold} 이상 무료배송</span>
+            <span>
+              {containsLivePlant
+                ? "식물 포함 상품은 제주·도서산간 배송이 제한됩니다."
+                : "도서산간 배송비는 주문 전 별도 안내드립니다."}
+            </span>
+          </>
+        ) : null}
+        <Link
+          className="product-shipping-policy-link"
+          href="/shipping-returns"
+          prefetch={false}
+        >
+          배송, 교환, 반품 안내보기
+        </Link>
+      </div>
 
       {madeToOrder?.enabled ? (
         <div className="product-commerce-notice">
@@ -443,30 +439,34 @@ export function ProductPurchasePanel({
         </div>
       ) : null}
 
-      <div className="product-quantity-box">
-        <div className="product-quantity-head">
-          <div className="product-quantity-copy">
-            <span>수량</span>
-            <strong>구매 가능 수량 {formatNumber(purchaseLimitQuantity)}개</strong>
+      {showQuantity ? (
+        <div className="product-quantity-box">
+          <div className="product-quantity-head">
+            <div className="product-quantity-copy">
+              <span>수량</span>
+              <strong>구매 가능 수량 {formatNumber(purchaseLimitQuantity)}개</strong>
+            </div>
+            <ProductQuantityStepper
+              decreaseLabel="수량 줄이기"
+              increaseLabel="수량 늘리기"
+              inputLabel="구매 수량"
+              max={effectiveMaxQuantity}
+              onChange={updateQuantity}
+              value={clampedQuantity}
+            />
           </div>
-          <ProductQuantityStepper
-            decreaseLabel="수량 줄이기"
-            increaseLabel="수량 늘리기"
-            inputLabel="구매 수량"
-            max={effectiveMaxQuantity}
-            onChange={updateQuantity}
-            value={clampedQuantity}
-          />
         </div>
-      </div>
+      ) : null}
 
-      <div className="product-total-row">
-        <span>총 상품금액({clampedQuantity}개)</span>
-        <div className="product-total-amount">
-          <strong>{formatted.total}</strong>
-          <span>{formatted.totalNote}</span>
+      {showTotal ? (
+        <div className="product-total-row">
+          <span>총 상품금액({clampedQuantity}개)</span>
+          <div className="product-total-amount">
+            <strong>{formatted.total}</strong>
+            <span>{formatted.totalNote}</span>
+          </div>
         </div>
-      </div>
+      ) : null}
 
       <div className="product-action-grid">
         <ProductCommerceButton

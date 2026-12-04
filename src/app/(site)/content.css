@@ -134,24 +134,6 @@
   content: "";
 }
 
-.gallery-item::after {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 14px;
-  background: linear-gradient(transparent, rgba(251, 251, 250, 0.86));
-  color: var(--tx);
-  content: attr(data-title);
-  font-size: var(--type-list-copy);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.gallery-item:hover::after {
-  opacity: 1;
-}
-
 .gallery-content-item {
   display: block;
   min-width: 0;

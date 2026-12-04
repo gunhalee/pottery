@@ -105,6 +105,12 @@ export default async function ShopDetailPage({
   }
 
   const cta = getProductCta(product);
+  const detailBadges = getProductBadges(product).filter(
+    (badge) =>
+      badge !== "available" &&
+      badge !== "pickup_available" &&
+      badge !== "gift_available",
+  );
   const isMadeToOrderPurchase = cta.kind === "made_to_order";
   const productGalleryImages = getProductGalleryImages(product);
   const galleryImages =
@@ -151,12 +157,14 @@ export default async function ShopDetailPage({
               />
             </div>
             <div className="product-detail-price-row">
-              <div className="product-badge-row">
-                {getProductBadges(product).map((badge) => (
-                  <ProductBadge key={badge} kind={badge} />
-                ))}
-              </div>
               <p className="product-detail-price">{formatProductPrice(product)}</p>
+              {detailBadges.length > 0 ? (
+                <div className="product-badge-row">
+                  {detailBadges.map((badge) => (
+                    <ProductBadge key={badge} kind={badge} />
+                  ))}
+                </div>
+              ) : null}
             </div>
             <ProductPurchasePanel
               availabilityLabel={cta.label}

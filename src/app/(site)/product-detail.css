@@ -249,7 +249,8 @@
 }
 
 .product-detail-info .product-badge-row {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
+  justify-content: flex-end;
   gap: 4px;
   margin-bottom: 0;
 }
@@ -274,7 +275,7 @@
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.18;
-  text-align: right;
+  text-align: left;
 }
 
 .product-detail-lead {
@@ -342,7 +343,7 @@
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
   gap: 12px;
-  align-items: start;
+  align-items: center;
   padding: 13px 0;
   border-top: 1px solid #d8d9dc;
 }
@@ -353,9 +354,9 @@
 
 .product-commerce-row dt {
   margin: 0;
-  color: #68707b;
-  font-size: var(--type-data-label);
-  font-weight: 700;
+  color: #3f4650;
+  font-size: var(--type-body);
+  font-weight: 400;
   line-height: 1.6;
 }
 
@@ -530,36 +531,35 @@
   background: #f1f2f4;
 }
 
-.product-commerce-row .product-shipping-copy {
+.product-shipping-fee-row {
+  padding: 18px 0;
+}
+
+.product-commerce-row.product-shipping-fee-row dd {
+  justify-content: flex-end;
+  font-size: var(--type-title);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.product-shipping-notes {
   display: grid;
-  width: 100%;
-  min-width: 0;
+  width: fit-content;
   max-width: 100%;
-  gap: 1px;
-  align-items: start;
-}
-
-.product-shipping-copy > * {
-  min-width: 0;
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-
-.product-shipping-copy strong {
-  display: block;
-  flex-basis: 100%;
+  gap: 6px;
+  margin: 16px 0 0 auto;
+  color: #22242a;
+  font-size: var(--type-caption);
+  line-height: 1.6;
+  word-break: keep-all;
 }
 
 .product-shipping-policy-link {
   width: fit-content;
   justify-self: start;
-  color: #3f4650;
-  font-size: var(--type-action);
+  color: #22242a;
+  font-size: inherit;
   font-weight: 400;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .product-shipping-policy-link:hover,
@@ -571,7 +571,7 @@
 .product-quantity-box {
   display: grid;
   gap: 0;
-  margin-top: 0;
+  margin-top: 18px;
   padding: 14px 16px;
   background: #ececef;
 }
@@ -850,11 +850,9 @@
 
 .product-policy-summary a {
   flex: 0 0 auto;
-  color: #3f4650;
-  font-size: var(--type-action);
+  color: #22242a;
+  font-size: inherit;
   font-weight: 400;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .product-shipping-policy-link:hover,
@@ -1052,14 +1050,12 @@
     font-size: var(--type-shop-control);
   }
 
-  .product-shipping-copy {
-    min-width: 0;
+  .product-commerce-row.product-shipping-fee-row dd {
+    font-size: var(--type-body);
   }
 
-  .product-shipping-copy span,
-  .product-shipping-copy strong {
-    overflow-wrap: anywhere;
-    word-break: break-all;
+  .product-shipping-notes {
+    margin-left: 0;
   }
 
   .product-quantity-head {
