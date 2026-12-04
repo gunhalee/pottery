@@ -162,7 +162,7 @@ export function CartPageClient({
   if (rows.length === 0) {
     return (
       <SiteEmptyState
-        action={<SiteActionLink href="/shop">소장하기로 이동</SiteActionLink>}
+        action={<SiteActionLink href="/shop">SHOP으로 이동</SiteActionLink>}
         className="shop-subpage-empty"
         title="장바구니가 비어 있습니다."
       >

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "초록을 담는 도자 화분, 그릇, 오브제와 선물하기 좋은 수공예 도자를 소개합니다.",
   openGraph: {
     description: "도자 화분, 그릇, 오브제와 수공예 도자 선물.",
-    title: `소장하기 | ${siteConfig.name}`,
+    title: `SHOP | ${siteConfig.name}`,
   },
   title: "경기도 광주 수공예 도자 화분과 오브제",
 };
@@ -23,7 +23,7 @@ export default async function ShopPage() {
 
   return (
     <PageShell className="listing-page-shell">
-      <h1 className="sr-only">소장하기</h1>
+      <h1 className="sr-only">SHOP</h1>
       <nav className="shop-utility-nav" aria-label="상점 바로가기">
         <SiteLink href="/shop/wishlist">찜 목록</SiteLink>
         <span aria-hidden="true" className="shop-utility-divider">

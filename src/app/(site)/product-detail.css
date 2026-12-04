@@ -2,15 +2,19 @@
 
 .product-pay-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px;
-  gap: 10px;
-  margin-top: 12px;
+  grid-template-columns: minmax(0, 56%) 76px;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #d8d9dc;
 }
 
 @media (max-width: 640px) {
   .product-pay-row {
-    grid-template-columns: minmax(0, 1fr) 56px;
+    grid-template-columns: minmax(0, 60%) 64px;
     gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
   }
 }
 
@@ -165,15 +169,15 @@
   top: 50%;
   z-index: 2;
   display: inline-flex;
-  width: 38px;
-  height: 52px;
+  width: 56px;
+  height: 72px;
   align-items: center;
   justify-content: center;
   border: 0;
-  background: rgba(255, 255, 255, 0.3);
+  background: transparent;
   color: #0c1b32;
   cursor: pointer;
-  opacity: 0.78;
+  opacity: 0.72;
   transform: translateY(-50%);
   transition:
   background 0.2s ease,
@@ -181,8 +185,7 @@
 }
 
 .product-gallery-arrow:hover {
-  background: rgba(255, 255, 255, 0.48);
-  opacity: 0.95;
+  opacity: 1;
 }
 
 .product-gallery-arrow:focus-visible,
@@ -192,20 +195,20 @@
 }
 
 .product-gallery-arrow svg {
-  width: 26px;
-  height: 26px;
+  width: 38px;
+  height: 38px;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.35;
+  stroke-width: 1;
 }
 
 .product-gallery-arrow-prev {
-  left: 0;
+  left: 12px;
 }
 
 .product-gallery-arrow-next {
-  right: 0;
+  right: 12px;
 }
 
 .product-detail-info {
@@ -554,9 +557,15 @@
   justify-self: start;
   color: #3f4650;
   font-size: var(--type-action);
-  font-weight: 700;
+  font-weight: 400;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.product-shipping-policy-link:hover,
+.product-shipping-policy-link:focus-visible {
+  color: #111827;
+  font-weight: 700;
 }
 
 .product-quantity-box {
@@ -673,9 +682,13 @@
 
 .product-action-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 10px;
   margin-top: 20px;
+}
+
+.product-action-grid .product-secondary-button {
+  padding: 0 22px;
 }
 
 .product-buy-button,
@@ -689,7 +702,7 @@
   justify-content: center;
   gap: 8px;
   border: 1px solid #cfd2d7;
-  border-radius: 0;
+  border-radius: 6px;
   background: transparent;
   color: #111827;
   cursor: pointer;
@@ -705,8 +718,8 @@
 }
 
 .product-buy-button {
-  border-color: #10a2d2;
-  background: #12a7d8;
+  border-color: #000000;
+  background: #000000;
   color: var(--white);
 }
 
@@ -724,8 +737,8 @@
 }
 
 .product-npay-button {
-  border-color: #08d45d;
-  background: #04d65d;
+  border-color: #66d36e;
+  background: #66d36e;
   color: #050505;
   font-weight: 500;
 }
@@ -839,9 +852,15 @@
   flex: 0 0 auto;
   color: #3f4650;
   font-size: var(--type-action);
-  font-weight: 700;
+  font-weight: 400;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.product-shipping-policy-link:hover,
+.product-shipping-policy-link:focus-visible {
+  color: #111827;
+  font-weight: 700;
 }
 
 .product-related-section {
@@ -929,8 +948,21 @@
   }
 
   .product-gallery-arrow {
-    width: 34px;
-    height: 48px;
+    width: 44px;
+    height: 60px;
+  }
+
+  .product-gallery-arrow svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .product-gallery-arrow-prev {
+    left: 4px;
+  }
+
+  .product-gallery-arrow-next {
+    right: 4px;
   }
 
   .product-detail-info {
@@ -1059,6 +1091,10 @@
     grid-column: 1 / -1;
   }
 
+  .product-action-grid .product-secondary-button {
+    padding: 0 12px;
+  }
+
   .product-buy-button,
   .product-secondary-button,
   .product-npay-button,
@@ -1141,8 +1177,8 @@
   }
 
   .product-mobile-npay {
-    border-color: #04d65d;
-    background: #04d65d;
+    border-color: #66d36e;
+    background: #66d36e;
     padding: 0 12px;
     color: #050505;
   }
@@ -1152,8 +1188,8 @@
   }
 
   .product-mobile-buy {
-    border-color: #12a7d8;
-    background: #12a7d8;
+    border-color: #000000;
+    background: #000000;
     color: var(--white);
     padding: 0 12px;
     font-size: var(--type-action-large);

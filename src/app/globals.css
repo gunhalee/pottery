@@ -134,9 +134,9 @@
   --color-muted: var(--tx2);
   --color-border: var(--brd);
   --color-accent: var(--acc);
-  --font-sans: var(--font-gothic-a1), "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-gowun-batang), "Gowun Batang", "AppleMyungjo", "Batang", "Times New Roman", serif;
-  --font-mono: var(--font-gothic-a1), "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-paperlogy), "Paperlogy", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono: var(--font-paperlogy), "Paperlogy", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 }
 
 * {
@@ -1374,11 +1374,6 @@ a {
   border-bottom: 0.5px solid var(--line-quiet);
 }
 
-.gallery-cta-section {
-  padding-bottom: 72px;
-  border-bottom: 0;
-}
-
 .intro-cta-card {
   display: block;
   width: min(100%, 520px);
@@ -1798,7 +1793,6 @@ a {
     padding-bottom: 56px;
   }
 
-  .gallery-cta-section,
   .page-subscribe-section {
     padding-bottom: 56px;
   }

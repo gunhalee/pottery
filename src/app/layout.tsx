@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Gothic_A1, Gowun_Batang } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/lib/config/site";
 import { getSiteUrl } from "@/lib/seo/site";
 import "./globals.css";
 
-const gothicA1 = Gothic_A1({
+const paperlogy = localFont({
   adjustFontFallback: false,
-  display: "optional",
+  display: "swap",
   fallback: [
     "Apple SD Gothic Neo",
     "Malgun Gothic",
@@ -14,18 +14,13 @@ const gothicA1 = Gothic_A1({
     "system-ui",
     "sans-serif",
   ],
-  variable: "--font-gothic-a1",
-  weight: ["300", "400", "500", "700"],
-  preload: false,
-});
-
-const gowunBatang = Gowun_Batang({
-  adjustFontFallback: false,
-  display: "optional",
-  fallback: ["AppleMyungjo", "Batang", "Times New Roman", "serif"],
-  variable: "--font-gowun-batang",
-  weight: ["400", "700"],
-  preload: false,
+  src: [
+    { path: "./fonts/Paperlogy-3Light.woff2", style: "normal", weight: "300" },
+    { path: "./fonts/Paperlogy-4Regular.woff2", style: "normal", weight: "400" },
+    { path: "./fonts/Paperlogy-5Medium.woff2", style: "normal", weight: "500" },
+    { path: "./fonts/Paperlogy-7Bold.woff2", style: "normal", weight: "700" },
+  ],
+  variable: "--font-paperlogy",
 });
 
 export const metadata: Metadata = {
@@ -66,7 +61,7 @@ export default function RootLayout({
     <html
       lang="ko"
       data-scroll-behavior="smooth"
-      className={`${gothicA1.variable} ${gowunBatang.variable} h-full`}
+      className={`${paperlogy.variable} h-full`}
     >
       <body className="min-h-full">
         {children}

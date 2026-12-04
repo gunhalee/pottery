@@ -1,13 +1,17 @@
 import Image from "next/image";
 import heroPoster from "../../../public/asset/hero-poster.webp";
+import { SiteLink } from "@/components/navigation/site-link";
 import type { HomeHeroTagline } from "@/lib/content/site-content";
+import type { AppHref } from "@/lib/routing/types";
 import { mediaImageSizes } from "@/lib/media/media-image-sizes";
 
 export function HomeHero({
+  introLink,
   taglines,
   title,
   videoSrc,
 }: {
+  introLink: { href: AppHref; label: string };
   taglines: ReadonlyArray<HomeHeroTagline>;
   title: string;
   videoSrc: string | null;
@@ -49,6 +53,12 @@ export function HomeHero({
             </span>
           ))}
         </div>
+        <SiteLink className="hero-intro-link" href={introLink.href}>
+          <span>{introLink.label}</span>
+          <span className="hero-intro-link-arrow" aria-hidden="true">
+            →
+          </span>
+        </SiteLink>
       </div>
     </section>
   );

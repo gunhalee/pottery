@@ -1,5 +1,4 @@
 import type { AppHref } from "@/lib/routing/types";
-import { potOnForestFourthImage } from "@/lib/content/brand-assets";
 
 type LinkHref = AppHref;
 
@@ -44,23 +43,17 @@ export type HomeEntryCard = {
   title: string;
 };
 
-export type HomeStoryContent = {
-  ctaHref: LinkHref;
-  ctaLabel: string;
-  description: string;
-  imageAlt?: string;
-  imageLabel: string;
-  imageSrc?: string;
-  title: string;
-  titleEmphasis: string;
-};
-
 export const homeHero = {
+  introLink: {
+    href: "/intro",
+    label: "콩새와 도자기공방을 소개합니다",
+  },
   taglines: [
     "경기도 광주시 능평동의 공방에서 화분과 그릇, 작은 기물 속에 사람과 식물, 동물의 이야기를 녹여냅니다.",
   ],
   title: "초록을 담은 흙의 형태",
 } as const satisfies {
+  introLink: { href: LinkHref; label: string };
   taglines: ReadonlyArray<HomeHeroTagline>;
   title: string;
 };
@@ -69,13 +62,13 @@ export const homeEntryCards = [
   {
     description: "작업과 계절의 기록",
     href: "/news",
-    label: "소식",
+    label: "공방의 일상",
     title: "공방 이야기",
   },
   {
     description: "흙과 초록의 형태",
     href: "/gallery",
-    label: "작업물",
+    label: "작업들",
     title: "초록을 담은 도자",
   },
   {
@@ -87,22 +80,10 @@ export const homeEntryCards = [
   {
     description: "곁에 두고 쓰는 작업",
     href: "/shop",
-    label: "소장하기",
-    title: "작업물 소장",
+    label: "SHOP",
+    title: "작업물 소장하기",
   },
 ] as const satisfies ReadonlyArray<HomeEntryCard>;
-
-export const homeStory = {
-  ctaHref: "/intro",
-  ctaLabel: "소개 보기",
-  description:
-    "화분과 그릇, 작은 기물은 같은 태도에서 출발합니다. 흙은 초록을 받치고, 작은 동물과 그 곁에 놓이는 사람의 이야기를 조용히 담습니다.",
-  imageAlt: potOnForestFourthImage.alt,
-  imageLabel: "초록을 담은 도자",
-  imageSrc: potOnForestFourthImage.src,
-  title: "초록을 담은 도자",
-  titleEmphasis: "",
-} as const satisfies HomeStoryContent;
 
 export const classItems = [
   {

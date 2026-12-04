@@ -23,7 +23,6 @@ import {
 import { scheduleWhenIdle } from "@/lib/browser/schedule-when-idle";
 import {
   ProductCommerceButton,
-  ProductGiftIcon,
   ProductNPayLogo,
   ProductQuantityStepper,
   ProductShippingSelect,
@@ -115,7 +114,7 @@ export function ProductPurchasePanel({
   });
   const standardCheckoutLabel = madeToOrder?.enabled
     ? "추가 제작 주문"
-    : "구매하기";
+    : "구매";
 
   const formatted = useMemo(
     () => ({
@@ -480,7 +479,6 @@ export function ProductPurchasePanel({
           onClick={() => startCheckout("gift")}
           variant="secondary"
         >
-          <ProductGiftIcon />
           선물하기
         </ProductCommerceButton>
         <ProductCommerceButton
@@ -499,7 +497,6 @@ export function ProductPurchasePanel({
           variant="npay"
         >
           <ProductNPayLogo />
-          구매하기
         </ProductCommerceButton>
         <ProductCommerceButton
           aria-label={isFavorite ? "찜 해제" : "찜하기"}

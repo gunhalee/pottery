@@ -30,18 +30,4 @@ export const pageBottomCtas = {
       label: "네이버예약으로 이동",
     },
   ],
-  gallery: [
-    {
-      body: "작업물을 소장하고 싶다면",
-      href: "/shop",
-      kind: "internal",
-      label: "소장하기",
-    },
-    {
-      body: "직접 만들어보고 싶다면",
-      href: "/class",
-      kind: "internal",
-      label: "예약하기",
-    },
-  ],
 } as const satisfies Record<string, readonly PageCta[]>;

@@ -25,7 +25,7 @@ export const siteConfig = {
     { href: "/news", label: "공방의일상" },
     { href: "/gallery", label: "작업들" },
     { href: "/class", label: "함께하기" },
-    { href: "/shop", label: "소장하기" },
+    { href: "/shop", label: "SHOP" },
   ],
 } as const;
 

@@ -118,7 +118,7 @@ export default async function ShopDetailPage({
     createProductJsonLd(product),
     createBreadcrumbJsonLd([
       { name: "홈", path: "/" },
-      { name: "소장하기", path: "/shop" },
+      { name: "SHOP", path: "/shop" },
       { name: product.titleKo, path: `/shop/${product.slug}` },
     ]),
   ];

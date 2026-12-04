@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArtworkImage } from "@/components/media/artwork-image";
-import { PageBottomCtaSection } from "@/components/site/page-bottom-cta-section";
 import { PageIntro, PageShell } from "@/components/site/primitives";
 import { siteConfig } from "@/lib/config/site";
-import { pageBottomCtas } from "@/lib/content/page-ctas";
 import { getContentListImage } from "@/lib/content-manager/content-images";
 import { getPublishedContentListEntries } from "@/lib/content-manager/content-store";
 import { mediaImageSizes } from "@/lib/media/media-image-sizes";
@@ -41,25 +39,27 @@ export default async function GalleryPage() {
 
               return (
                 <Link
-                  className="gallery-item gallery-content-item"
+                  className="gallery-content-item"
                   href={`/gallery/${item.slug}`}
                   key={item.id}
                   prefetch={false}
                 >
-                  {image ? (
-                    <ArtworkImage
-                      alt={image.alt}
-                      fetchPriority={index === 0 ? "high" : "auto"}
-                      fill
-                      height={image.height}
-                      loading={index < 2 ? "eager" : "lazy"}
-                      quality={70}
-                      sizes={mediaImageSizes.galleryCard}
-                      src={image.src}
-                      width={image.width}
-                    />
-                  ) : null}
-                  <span>{item.title}</span>
+                  <span className="gallery-item gallery-content-frame">
+                    {image ? (
+                      <ArtworkImage
+                        alt={image.alt}
+                        fetchPriority={index === 0 ? "high" : "auto"}
+                        fill
+                        height={image.height}
+                        loading={index < 2 ? "eager" : "lazy"}
+                        quality={70}
+                        sizes={mediaImageSizes.galleryCard}
+                        src={image.src}
+                        width={image.width}
+                      />
+                    ) : null}
+                  </span>
+                  <span className="gallery-content-title">{item.title}</span>
                 </Link>
               );
             })
@@ -70,10 +70,6 @@ export default async function GalleryPage() {
           )}
         </div>
       </PageShell>
-      <PageBottomCtaSection
-        className="gallery-cta-section"
-        ctas={pageBottomCtas.gallery}
-      />
     </>
   );
 }
